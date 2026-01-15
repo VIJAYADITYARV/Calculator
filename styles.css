@@ -1,0 +1,102 @@
+:root {
+    --bg: #0b0e14;
+    --panel: #1a1d23;
+    --accent: #00d2ff;
+    --math-op: #ff9f0a;
+    --str-op: #5e5ce6;
+    --text: #ffffff;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.app-container {
+    background: var(--panel);
+    width: 380px;
+    padding: 20px;
+    border-radius: 28px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+
+.tabs {
+    display: flex;
+    margin-bottom: 20px;
+    background: #000;
+    padding: 5px;
+    border-radius: 12px;
+}
+
+.tabs button {
+    flex: 1;
+    border: none;
+    background: none;
+    color: #666;
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.tabs button.active {
+    background: #2c2c2e;
+    color: var(--accent);
+}
+
+.screen {
+    background: #000;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    text-align: right;
+}
+
+#mode-indicator { font-size: 0.65rem; color: var(--accent); letter-spacing: 1px; margin-bottom: 5px; }
+
+#display {
+    width: 100%;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.8rem;
+    text-align: right;
+    outline: none;
+}
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hidden { display: none !important; }
+
+.input-group { grid-column: span 4; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.input-group input {
+    background: #000;
+    border: 1px solid #333;
+    padding: 12px;
+    border-radius: 8px;
+    color: white;
+}
+
+.btn {
+    padding: 18px 5px;
+    border-radius: 12px;
+    border: none;
+    background: #2c2c2e;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:active { transform: scale(0.92); }
+.fn { background: #3a3a3c; color: #a1a1a6; font-size: 0.9rem; }
+.op { color: var(--math-op); font-weight: bold; }
+.equal { background: var(--math-op); color: black; grid-row: span 2; }
+.clear { background: #ff453a22; color: #ff453a; }
+.str-btn { background: #5e5ce622; color: #5e5ce6; font-size: 0.8rem; }
+.wide { grid-column: span 2; }

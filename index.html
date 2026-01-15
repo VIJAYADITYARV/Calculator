@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sci-String Pro</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <div class="tabs">
+            <button id="mathTab" class="active" onclick="toggleMode('math')">Scientific</button>
+            <button id="strTab" onclick="toggleMode('string')">String Lab</button>
+        </div>
+
+        <div class="screen">
+            <div id="mode-indicator">SCIENTIFIC</div>
+            <input type="text" id="display" readonly placeholder="0">
+        </div>
+
+        <div id="math-grid" class="grid sci-grid">
+            <button class="btn fn" onclick="sciOp('sin')">sin</button>
+            <button class="btn fn" onclick="sciOp('cos')">cos</button>
+            <button class="btn fn" onclick="sciOp('tan')">tan</button>
+            <button class="btn fn" onclick="sciOp('log')">log</button>
+            
+            <button class="btn fn" onclick="sciOp('pow')">xʸ</button>
+            <button class="btn fn" onclick="sciOp('sqrt')">√</button>
+            <button class="btn fn" onclick="append('Math.PI')">π</button>
+            <button class="btn fn" onclick="append('Math.E')">e</button>
+
+            <button class="btn clear" onclick="allClear()">AC</button>
+            <button class="btn util" onclick="backspace()">⌫</button>
+            <button class="btn op" onclick="append('/')">÷</button>
+            <button class="btn op" onclick="append('*')">×</button>
+
+            <button class="btn" onclick="append('7')">7</button>
+            <button class="btn" onclick="append('8')">8</button>
+            <button class="btn" onclick="append('9')">9</button>
+            <button class="btn op" onclick="append('-')">-</button>
+
+            <button class="btn" onclick="append('4')">4</button>
+            <button class="btn" onclick="append('5')">5</button>
+            <button class="btn" onclick="append('6')">6</button>
+            <button class="btn op" onclick="append('+')">+</button>
+
+            <button class="btn" onclick="append('1')">1</button>
+            <button class="btn" onclick="append('2')">2</button>
+            <button class="btn" onclick="append('3')">3</button>
+            <button class="btn equal" onclick="calculate()">=</button>
+
+            <button class="btn wide" onclick="append('0')">0</button>
+            <button class="btn" onclick="append('.')">.</button>
+        </div>
+
+        <div id="string-grid" class="grid hidden">
+            <div class="input-group">
+                <input type="text" id="s1" placeholder="String Alpha...">
+                <input type="text" id="s2" placeholder="String Beta / Modifier...">
+            </div>
+            
+            <button class="btn str-btn" onclick="stringOp('concat')">Merge (A+B)</button>
+            <button class="btn str-btn" onclick="stringOp('join')">Join with Space</button>
+            <button class="btn str-btn" onclick="stringOp('repeat')">Repeat A (B times)</button>
+            <button class="btn str-btn" onclick="stringOp('swap')">Swap A ↔ B</button>
+            <button class="btn str-btn" onclick="stringOp('contains')">A contains B?</button>
+            <button class="btn str-btn" onclick="stringOp('replace')">Replace B in A</button>
+            <button class="btn str-btn" onclick="stringOp('slug')">URL Slugify</button>
+            <button class="btn clear" onclick="allClear()">Clear All</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
